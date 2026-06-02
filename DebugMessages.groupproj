@@ -1,0 +1,72 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{6B11A346-9F88-430B-912F-E4A9A4C64DA3}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="DebugMsgTest.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="DebugMsgTreeView.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="DebugMsgView.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="CommonLogDLL.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DebugMsgTest">
+        <MSBuild Projects="DebugMsgTest.dproj"/>
+    </Target>
+    <Target Name="DebugMsgTest:Clean">
+        <MSBuild Projects="DebugMsgTest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DebugMsgTest:Make">
+        <MSBuild Projects="DebugMsgTest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DebugMsgTreeView">
+        <MSBuild Projects="DebugMsgTreeView.dproj"/>
+    </Target>
+    <Target Name="DebugMsgTreeView:Clean">
+        <MSBuild Projects="DebugMsgTreeView.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DebugMsgTreeView:Make">
+        <MSBuild Projects="DebugMsgTreeView.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DebugMsgView">
+        <MSBuild Projects="DebugMsgView.dproj"/>
+    </Target>
+    <Target Name="DebugMsgView:Clean">
+        <MSBuild Projects="DebugMsgView.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DebugMsgView:Make">
+        <MSBuild Projects="DebugMsgView.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CommonLogDLL">
+        <MSBuild Projects="CommonLogDLL.dproj"/>
+    </Target>
+    <Target Name="CommonLogDLL:Clean">
+        <MSBuild Projects="CommonLogDLL.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CommonLogDLL:Make">
+        <MSBuild Projects="CommonLogDLL.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DebugMsgTest;DebugMsgTreeView;DebugMsgView;CommonLogDLL"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DebugMsgTest:Clean;DebugMsgTreeView:Clean;DebugMsgView:Clean;CommonLogDLL:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DebugMsgTest:Make;DebugMsgTreeView:Make;DebugMsgView:Make;CommonLogDLL:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
